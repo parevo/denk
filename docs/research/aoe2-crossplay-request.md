@@ -5,34 +5,43 @@ Feral Interactive Support.
 
 ---
 
-**Title:** macOS ↔ Windows crossplay in AoE2:DE: could you share what blocks it?
+**Title:** [Mac] Replays from Windows matches go out of sync at the same build (188329)
 
 Hello,
 
-I play AoE2:DE on an Apple Silicon Mac (native version, Steam) and would like to
-play with friends on Windows. Support has been quoted here as saying that
-crossplay is not available and that there are currently no plans for it.
+I play the native macOS version (Steam, Feral 1.3, Apple M1 Pro, macOS 26.6.2) and
+would like to play with friends on Windows. I understand that crossplay is not
+available and that there are currently no plans for it. While looking into why, I
+found something reproducible that may help you.
 
-To understand the situation I looked, without decrypting traffic or modifying the
-game, at which servers each version contacts (one Mac, one Windows PC, 30 November
-2026):
+**Steps to reproduce**
 
-- macOS (Feral 1.3, Steam build 26272505, game version 101.103.57257.0):
-  arthurlive-release1-api.worldsedgelink.com and PlayFab host 1db738
-- Windows (same version, 101.103.57257.0):
-  pb-live-release6-api.worldsedgelink.com and PlayFab host 5f5b4
-- Both: the same api.ageofempires.com and title.mgt.xboxlive.com hosts
+1. On the macOS version, build 188329 (101.103.57257.0), download the public replay
+   of ranked match 523158103 or 523154881 (both build 188329).
+2. Put it in the savegame folder and open it under Load Game > Replays.
 
-It appears that the two versions use separate game services. I may be wrong, as I
-can only see host names, from a single run on each.
+**Result**
 
-My questions:
+- 523158103 (Atacama): "Out of sync replaying game", worldtime 94796
+- 523154881 (Arabian Desert): "Out of sync replaying game", worldtime 45877
 
-1. Are the services separate by design, and is that the reason for no crossplay?
-2. Do both versions produce identical simulation results, or would crossplay
-   desync today?
-3. If full crossplay is not planned, would private, unranked, password-protected
-   lobbies between macOS and Windows be possible?
-4. Could store pages state that the macOS version plays only with macOS?
+Both times are sync checkpoints stored in the recordings. The earlier checkpoints
+raised no error. A skirmish recorded on the same Mac, with the same mods enabled
+(map scripts and a menu background only), replays to the end.
 
-I am happy to test builds or provide more detail. Thank you.
+So the macOS build does not appear to reproduce matches from the other platform at
+the same build number. I have not played these files on Windows for comparison.
+SHA-1 of my `empires2_x2_p1.dat`: `6a573ddbf623db74279aa45fbb738728790f4568`
+
+The two versions also contact different services (macOS:
+arthurlive-release1-api.worldsedgelink.com; Windows:
+pb-live-release6-api.worldsedgelink.com), as seen from host names only.
+
+**Questions**
+
+1. Is this divergence known, and is it caused by game data or by the simulation?
+2. If it were fixed, would private, unranked, password-protected lobbies between
+   macOS and Windows be possible?
+3. Until then, could store pages state that macOS plays only with macOS?
+
+I am happy to test builds or provide the recordings. Thank you.

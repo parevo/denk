@@ -1,8 +1,9 @@
 # Age of Empires II: DE, macOS ↔ Windows
 
 **Conclusion:** on current evidence, Denk cannot connect macOS and Windows players
-on the official servers ([decision](../decisions/0004-aoe2-official-servers.md)).
-One run per platform. Last reviewed 2026-11-30.
+natively ([decision](../decisions/0004-aoe2-official-servers.md)).
+The builds use different servers, and replays from the other backend desync on macOS.
+Based on few runs. Last reviewed 2026-12-01.
 
 ## Observed by Denk
 
@@ -31,8 +32,8 @@ not the one report 3 names, but it does differ from the macOS one.
    no game, although a packet capture shows the broadcasts arriving at the Mac. [1]
 5. A player relays that Feral said crossplay is possible only among Mac users. [2]
 
-We found no official technical explanation. Claims about simulation or
-floating-point differences are speculation.
+We found no official technical explanation. The replay test shows a divergence
+but not its cause; floating-point differences remain speculation.
 
 [1]: https://forums.ageofempires.com/t/mac-mac-version-cannot-play-with-windows-at-all-not-even-on-lan-and-buyers-are-not-told-before-purchase/290942
 [2]: https://forums.ageofempires.com/t/crossplay-in-macos-version/286450
@@ -58,7 +59,7 @@ preferably the publisher's permission, before any work starts.
 | 2 | Why does the Mac not show a Windows LAN game whose broadcasts reportedly arrive? | Capture of both on one network |
 | 3 | Are LAN sessions authenticated by a backend? | LAN captures, with and without internet |
 | 4 | Is gameplay traffic encrypted? | Same-platform match capture |
-| 5 | Are the simulations identical? | Needs a joint session; may be untestable |
+| 5 | Why do the simulations differ? | SHA-1 of `empires2_x2_p1.dat` on Windows; more replays ([finding](../../games/aoe2/findings/2026-12-01-simulation.md)) |
 | 6 | Are the differing hosts stable across runs, machines, and stores? | Repeated runs with versions noted |
 
 ## Method
