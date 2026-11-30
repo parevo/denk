@@ -27,15 +27,15 @@ Phase 1: **Network Inspector**, experimental, version 0.1.0, unreleased.
 | PCAP and PCAPNG import | Implemented |
 | TCP and UDP connection tracking, timelines | Implemented |
 | Capture comparison, JSON export, anonymization | Implemented |
-| Live capture (macOS, Linux) | Implemented; **not yet verified** on a real interface |
+| Live capture (macOS, Linux) | Implemented; loopback verified in CI, physical interfaces not yet |
 | Payload and protocol decoding | Not started |
 | Compatibility layer, gateway | Not started; depends on research |
 
 | Target | Status |
 |---|---|
-| Inspector on macOS | Development platform |
-| Inspector on Linux | CI configured; not yet run |
-| Inspector on Windows | File import only; type-checked, tests not yet run |
+| Inspector on macOS | Development platform; tested in CI (ARM64, x86_64) |
+| Inspector on Linux | Built and tested in CI (x86_64, ARM64) |
+| Inspector on Windows | File import only; tested in CI (x86_64) |
 | AoE2:DE macOS ↔ Windows | **Not verified.** See [research notes](docs/research/aoe2.md) |
 
 Known limitations: payloads are not decoded, IP fragments are not reassembled,
