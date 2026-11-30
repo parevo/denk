@@ -7,7 +7,8 @@
 | `denk-cli` | The `denk` command |
 
 Packets stream through one reused buffer and are decoded in place. The tracker
-keeps metadata only: payload bytes are never retained. Analysis is
+keeps metadata only. Payloads are examined for clear-text server names (TLS SNI, DNS
+answers); at most 16 KiB of a connection is held until its name is found. Analysis is
 single-threaded and synchronous ([ADR 2](../decisions/0002-synchronous-inspector.md)).
 
 ## Tracking rules

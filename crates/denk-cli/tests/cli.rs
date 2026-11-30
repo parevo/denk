@@ -63,6 +63,7 @@ fn reports() {
         s.contains("10.1.2.3:40000") && s.contains("10.1.2.4:9999") && s.contains("168"),
         "{s}"
     );
+    assert!(ok(&["servers", &f]).contains("10.1.2.4"));
     assert_eq!(ok(&["packets", &f]).lines().count(), 4);
     assert_eq!(ok(&["packets", &f, "--max", "1"]).lines().count(), 2);
     let s = ok(&["timeline", &f, "--id", "0"]);

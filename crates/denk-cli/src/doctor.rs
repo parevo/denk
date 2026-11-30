@@ -76,7 +76,7 @@ fn route_address() -> Option<IpAddr> {
 
 #[cfg_attr(not(all(unix, feature = "live")), allow(dead_code))]
 fn is_tunnel(interface: &str) -> bool {
-    ["utun", "tun", "tap", "wg", "ppp", "ipsec"]
+    ["utun", "tun", "tap", "wg", "ppp", "ipsec", "zt", "feth"]
         .iter()
         .any(|p| interface.starts_with(p))
 }
@@ -170,7 +170,7 @@ mod tests {
 
     #[test]
     fn recognizes_tunnels() {
-        for name in ["utun3", "tun0", "wg0", "ppp0"] {
+        for name in ["utun3", "tun0", "wg0", "ppp0", "feth1234", "zt0"] {
             assert!(is_tunnel(name), "{name}");
         }
         for name in ["en0", "eth0", "wlan0", "lo0", "bridge100"] {

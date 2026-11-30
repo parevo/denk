@@ -11,3 +11,4 @@ Follows [Keep a Changelog](https://keepachangelog.com) and Semantic Versioning.
   export with anonymization.
 - AoE2 research scenarios, recording script, and finding template.
 - `denk doctor` readiness checks.
+- Server names from TLS SNI and DNS: `denk servers` and `compare --by name`.

@@ -34,6 +34,8 @@ enum Command {
     Summary(Input),
     /// List TCP connections and UDP flows.
     Connections(Input),
+    /// List contacted servers by name, from TLS handshakes and DNS answers.
+    Servers(Input),
     /// List packets in connection order, with timestamps and sizes.
     Packets {
         #[command(flatten)]
@@ -137,6 +139,8 @@ enum By {
     Port,
     /// Protocol, responder address, and responder port.
     Endpoint,
+    /// Protocol, server name, and responder port.
+    Name,
 }
 
 /// Creates a file only its owner can read, refusing to overwrite.
@@ -164,6 +168,7 @@ fn run(cli: Cli) -> Result<()> {
         Command::Capture(args) => capture::capture(args)?,
         Command::Summary(i) => report::summary(&mut out, &i.load()?)?,
         Command::Connections(i) => report::connections(&mut out, &i.load()?)?,
+        Command::Servers(i) => report::servers(&mut out, &i.load()?)?,
         Command::Packets { input, max } => {
             report::packets(&mut out, &input.load()?, max.unwrap_or(usize::MAX))?;
         }
@@ -184,6 +189,7 @@ fn run(cli: Cli) -> Result<()> {
             let by = match by {
                 By::Port => denk_inspector::GroupBy::Port,
                 By::Endpoint => denk_inspector::GroupBy::Endpoint,
+                By::Name => denk_inspector::GroupBy::Name,
             };
             let result = compare(&limits.load(&a)?, &limits.load(&b)?, by);
             if json {

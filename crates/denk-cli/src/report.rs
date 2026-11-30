@@ -4,7 +4,7 @@ use std::io::{Result, Write};
 
 use denk_capture::Protocol;
 use denk_inspector::{
-    Analysis, Comparison, Connection, Direction, Event, GroupStats, Percentiles, State,
+    Analysis, Comparison, Connection, Direction, Event, GroupStats, NameSource, Percentiles, State,
 };
 
 fn ms(ns: u64) -> String {
@@ -123,6 +123,27 @@ pub fn connections(out: &mut impl Write, a: &Analysis) -> Result<()> {
             c.inbound.packets,
             c.outbound.payload_bytes,
             c.inbound.payload_bytes
+        )?;
+    }
+    Ok(())
+}
+
+pub fn servers(out: &mut impl Write, a: &Analysis) -> Result<()> {
+    writeln!(
+        out,
+        "{:<5} {:>5} {:<4} {:>6} {:>11} {:>11} NAME",
+        "PROTO", "PORT", "FROM", "CONNS", "BYTES-OUT", "BYTES-IN"
+    )?;
+    for s in denk_inspector::servers(a) {
+        let source = match s.source {
+            NameSource::Tls => "tls",
+            NameSource::Dns => "dns",
+            NameSource::Address => "ip",
+        };
+        writeln!(
+            out,
+            "{:<5} {:>5} {source:<4} {:>6} {:>11} {:>11} {}",
+            s.protocol, s.port, s.connections, s.outbound_bytes, s.inbound_bytes, s.name
         )?;
     }
     Ok(())

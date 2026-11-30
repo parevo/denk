@@ -1,9 +1,16 @@
-use std::collections::HashMap;
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::io::Read;
-use std::net::SocketAddr;
+use std::net::{IpAddr, SocketAddr};
 
 use denk_capture::{CaptureError, CaptureReader, Protocol, RawPacket, SkipReason, TcpInfo, decode};
 use serde::Serialize;
+
+use crate::names::{Hello, MAX_HELLO, client_hello, dns_answers};
+
+/// Addresses for which DNS names are kept.
+const MAX_DNS_ADDRESSES: usize = 100_000;
+/// Names kept per address.
+const MAX_DNS_NAMES: usize = 16;
 
 /// Memory bounds and flow-splitting rules.
 #[derive(Debug, Clone, Copy)]
@@ -115,11 +122,41 @@ pub struct Connection {
     pub events: Vec<Event>,
     /// Events not kept because of [`Limits::max_events`].
     pub events_omitted: u64,
+    /// Server name requested in the TLS handshake, if seen.
+    pub server_name: Option<String>,
     initial_seq: Option<u32>,
+    /// Start of the client's stream, dropped once examined.
+    hello: Option<Vec<u8>>,
     fin: [bool; 2],
 }
 
 impl Connection {
+    /// Collects the client's first bytes in order until they can be examined.
+    fn examine_hello(&mut self, seq: u32, payload: &[u8], payload_len: u32) {
+        let (Some(start), Some(buf)) = (self.initial_seq, &mut self.hello) else {
+            return;
+        };
+        let offset = seq.wrapping_sub(start.wrapping_add(1)) as usize;
+        // A gap, or a packet cut short by the snap length, cannot be repaired.
+        if offset > buf.len() || payload.len() != payload_len as usize {
+            self.hello = None;
+            return;
+        }
+        let Some(new) = payload.get(buf.len() - offset..) else {
+            return; // Retransmission of bytes already held.
+        };
+        let room = MAX_HELLO - buf.len();
+        buf.extend_from_slice(&new[..new.len().min(room)]);
+        match client_hello(buf) {
+            Hello::Incomplete if buf.len() < MAX_HELLO => {}
+            Hello::Name(name) => {
+                self.server_name = Some(name);
+                self.hello = None;
+            }
+            _ => self.hello = None,
+        }
+    }
+
     /// Time between the first and last packets.
     pub fn duration_ns(&self) -> u64 {
         self.last_ns - self.first_ns
@@ -158,6 +195,8 @@ pub struct Analysis {
     pub first_ns: Option<u64>,
     /// Latest packet timestamp.
     pub last_ns: Option<u64>,
+    /// Names that DNS answers in the capture gave each address.
+    pub dns: BTreeMap<IpAddr, BTreeSet<String>>,
     /// The file ended mid-record, so the capture's tail is missing.
     pub truncated: bool,
 }
@@ -233,6 +272,8 @@ impl Tracker {
                     inbound: Counters::default(),
                     events: Vec::new(),
                     events_omitted: 0,
+                    server_name: None,
+                    hello: d.tcp.filter(|t| t.syn && !t.ack).map(|_| Vec::new()),
                     initial_seq: d.tcp.filter(|t| t.syn && !t.ack).map(|t| t.seq),
                     fin: [false; 2],
                 });
@@ -242,6 +283,16 @@ impl Tracker {
             }
         };
         a.totals.tracked += 1;
+        if d.protocol == Protocol::Udp && d.src.port() == 53 {
+            for (address, name) in dns_answers(d.payload) {
+                if a.dns.len() < MAX_DNS_ADDRESSES || a.dns.contains_key(&address) {
+                    let names = a.dns.entry(address).or_default();
+                    if names.len() < MAX_DNS_NAMES {
+                        names.insert(name);
+                    }
+                }
+            }
+        }
 
         let c = &mut a.connections[index];
         c.first_ns = c.first_ns.min(ts);
@@ -255,6 +306,9 @@ impl Tracker {
         counters.wire_bytes += u64::from(packet.wire_len);
         counters.payload_bytes += u64::from(d.payload_len);
         if let Some(t) = d.tcp {
+            if direction == Direction::Outbound && !t.syn && !d.payload.is_empty() {
+                c.examine_hello(t.seq, d.payload, d.payload_len);
+            }
             if t.rst {
                 c.state = State::Reset;
             } else if t.syn && t.ack && c.state == State::Opening && c.initial_seq.is_some() {

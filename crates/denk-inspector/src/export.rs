@@ -39,6 +39,9 @@ pub struct ExportConnection {
     pub initiator: String,
     /// Other side.
     pub responder: String,
+    /// Server name from the TLS handshake; omitted when anonymized.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub server_name: Option<String>,
     /// Confidence in the roles.
     pub role_basis: RoleBasis,
     /// Observed state.
@@ -75,7 +78,8 @@ pub struct ExportEvent {
 
 /// Builds an export.
 ///
-/// Anonymizing replaces each address with `host-N` and drops absolute time.
+/// Anonymizing replaces each address with `host-N` and drops absolute time
+/// and server names.
 /// Ports, sizes, and relative timing remain, and may still be identifying.
 pub fn export(analysis: &Analysis, anonymize: bool) -> Export {
     let start = analysis.first_ns.unwrap_or(0);
@@ -101,6 +105,7 @@ pub fn export(analysis: &Analysis, anonymize: bool) -> Export {
             },
             initiator: name(c.initiator),
             responder: name(c.responder),
+            server_name: c.server_name.clone().filter(|_| !anonymize),
             role_basis: c.role_basis,
             state: c.state,
             start_offset_ns: c.first_ns - start,
