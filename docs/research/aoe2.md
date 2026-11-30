@@ -1,6 +1,8 @@
 # Age of Empires II: DE, macOS ↔ Windows
 
-**Conclusion so far: none.** Last reviewed 2026-11-30.
+**Conclusion:** on current evidence, Denk cannot connect macOS and Windows players
+on the official servers ([decision](../decisions/0004-aoe2-official-servers.md)).
+One run per platform. Last reviewed 2026-11-30.
 
 ## Observed by Denk
 
@@ -10,7 +12,12 @@ On one Mac, in one run ([details](../../games/aoe2/findings/2026-11-30-macos-ser
    well as Age of Empires, PlayFab (`1db738`), Xbox Live, and Feral hosts.
 2. It listens on UDP port 9999. The operator found no LAN entry when creating a lobby.
 
-This matches the macOS half of reports 3 and 4 below. Windows has not been observed.
+3. On one Windows PC, the game contacts `pb-live-release6-api.worldsedgelink.com`
+   and PlayFab `5f5b4` instead, with the Age of Empires and Xbox title management
+   hosts in common ([details](../../games/aoe2/findings/2026-11-30-windows-servers.md)).
+
+This matches the macOS half of reports 3 and 4 below. The host seen on Windows is
+not the one report 3 names, but it does differ from the macOS one.
 
 ## Reported by others, not verified by Denk
 
@@ -38,9 +45,8 @@ Denk's boundaries. LAN play looked more promising, but the macOS build appears t
 way to host it, and report 4 suggests that it ignores Windows hosts. Even with a
 shared session, matching build numbers do not prove matching simulations.
 
-The next question is whether Windows contacts the same hosts. If it does, the
-restriction is probably a server rule, which only the operators can change. Denk
-does not attempt to circumvent it. Replacing the official servers with private
+Windows was seen contacting different World's Edge and PlayFab hosts. Only the
+operators can change that, and Denk does not attempt to circumvent it. Replacing the official servers with private
 ones raises authentication and licensing questions that need legal advice, and
 preferably the publisher's permission, before any work starts.
 
@@ -53,7 +59,7 @@ preferably the publisher's permission, before any work starts.
 | 3 | Are LAN sessions authenticated by a backend? | LAN captures, with and without internet |
 | 4 | Is gameplay traffic encrypted? | Same-platform match capture |
 | 5 | Are the simulations identical? | Needs a joint session; may be untestable |
-| 6 | Does Windows contact the same World's Edge and PlayFab hosts? | DNS cache listing on Windows while in a lobby |
+| 6 | Do the hosts still differ when both platforms run the same recorded in-game version? | Repeated runs with versions noted |
 
 ## Method
 
