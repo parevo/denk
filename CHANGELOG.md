@@ -9,3 +9,4 @@ Follows [Keep a Changelog](https://keepachangelog.com) and Semantic Versioning.
 - Network Inspector: PCAP and PCAPNG import, live capture on macOS and Linux,
   TCP and UDP tracking, packet lists, timelines, capture comparison, and JSON
   export with anonymization.
+- AoE2 research scenarios, recording script, and finding template.

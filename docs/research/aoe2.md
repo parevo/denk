@@ -44,15 +44,8 @@ Use lawfully obtained copies, your own machines, and consenting participants.
 Do not modify the game, intercept TLS, or use others' accounts. Before starting,
 check the applicable license terms and obtain legal advice where needed.
 
-Record each step separately on each platform, starting before the action: launch,
-main menu, multiplayer menu, LAN discovery, hosting, joining, readiness, match
-start, gameplay, match end, disconnect, reconnect. Repeat three times to separate
-behavior from noise.
+Follow the [recording procedure](../../games/aoe2/README.md): one capture per
+scenario and platform, three runs each, to separate behavior from noise.
 
-```sh
-sudo denk capture -i en0 -w mac-lan-host-1.pcap --duration 60
-denk compare mac-lan-host-1.pcap windows-lan-host-1.pcap
-```
-
-Record Windows with Wireshark or `dumpcap`. Keep captures private; publish only
+Keep captures private; publish only
 reviewed, anonymized exports. Label every finding observed, reported, or assumed.
