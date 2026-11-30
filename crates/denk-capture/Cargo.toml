@@ -1,0 +1,30 @@
+[package]
+name = "denk-capture"
+description = "Packet capture, PCAP/PCAPNG import, and header decoding for Denk"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[features]
+# Live capture through libpcap. Has no effect on non-Unix targets.
+live = ["dep:pcap"]
+
+[dependencies]
+etherparse.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+pcap = { workspace = true, optional = true }
+
+[dev-dependencies]
+criterion.workspace = true
+
+[[bench]]
+name = "decode"
+harness = false
+
+[lints]
+workspace = true
