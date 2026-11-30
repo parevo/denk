@@ -1,0 +1,16 @@
+idle
+launch
+main-menu
+multiplayer-menu
+lan-browse
+lan-host
+lobby-discovery
+lobby-create
+lobby-join
+ready
+match-start
+gameplay
+pause
+match-end
+disconnect
+reconnect
