@@ -97,6 +97,7 @@ UDP flows        1
 
 | Command | Purpose |
 |---|---|
+| `denk doctor` | Check readiness to record: interface, VPN, permission, LAN port |
 | `denk interfaces` | List capture interfaces |
 | `denk capture -i en0 -w new.pcap -f "udp" --duration 60` | Record traffic |
 | `denk summary FILE` | Totals and time range |

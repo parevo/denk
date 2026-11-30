@@ -1,6 +1,7 @@
 //! Denk Network Inspector.
 
 mod capture;
+mod doctor;
 mod report;
 
 use std::fs::File;
@@ -23,6 +24,8 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Check whether this machine is ready to record. Sends no packets.
+    Doctor,
     /// List network interfaces available for capture.
     Interfaces,
     /// Capture live traffic to a new PCAP file.
@@ -150,6 +153,13 @@ fn create_private(path: &Path) -> Result<File> {
 fn run(cli: Cli) -> Result<()> {
     let mut out = BufWriter::new(io::stdout().lock());
     match cli.command {
+        Command::Doctor => {
+            let ready = doctor::report(&mut out, &doctor::checks())?;
+            out.flush()?;
+            if !ready {
+                bail!("not ready to record; see the FAIL lines above");
+            }
+        }
         Command::Interfaces => capture::interfaces(&mut out)?,
         Command::Capture(args) => capture::capture(args)?,
         Command::Summary(i) => report::summary(&mut out, &i.load()?)?,
