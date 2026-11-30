@@ -1,0 +1,22 @@
+name: Research proposal
+description: Propose a protocol investigation
+labels: ["research"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true
+  - type: textarea
+    id: method-and-authorization
+    attributes:
+      label: Method and authorization
+    validations:
+      required: true
+  - type: textarea
+    id: evidence-so-far-separated-from-assumptions
+    attributes:
+      label: Evidence so far, separated from assumptions
+    validations:
+      required: true
