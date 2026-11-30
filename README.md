@@ -37,7 +37,7 @@ Phase 1: **Network Inspector**, experimental, version 0.1.0, unreleased.
 | Inspector on macOS | Development platform; tested in CI (ARM64, x86_64) |
 | Inspector on Linux | Built and tested in CI (x86_64, ARM64) |
 | Inspector on Windows | File import only; tested in CI (x86_64) |
-| AoE2:DE macOS ↔ Windows | **Not verified.** See [research notes](docs/research/aoe2.md) |
+| AoE2:DE macOS ↔ Windows | **Not supported**; not feasible on official servers on current evidence. See [research notes](docs/research/aoe2.md) |
 
 Known limitations: payloads are not decoded beyond TLS SNI and DNS answers, QUIC
 and encrypted DNS names are not read, TLS Encrypted ClientHello hides the real name, IP fragments are not reassembled,
@@ -117,10 +117,12 @@ and timing remain and can still be identifying.
 ## Research
 
 Denk's first target is Age of Empires II: DE. Whether macOS and Windows can play
-together is an open question. So far, one Mac has been observed and Windows has not.
+together was the question. In one run on each, at the same game version, the two builds used different game
+servers and PlayFab titles, so Denk will not build a bridge for the official servers
+([decision](docs/decisions/0004-aoe2-official-servers.md)).
 [games/aoe2](games/aoe2/README.md) describes how to record scenarios;
 [docs/research/aoe2.md](docs/research/aoe2.md) separates what is reported from
-what is known. **Next milestone:** compare the servers both platforms contact.
+what is known. **Next milestone:** repeat the comparison, and choose a next target.
 
 ## Performance
 

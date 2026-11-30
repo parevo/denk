@@ -1,6 +1,7 @@
 # Age of Empires II: DE research
 
-**Status: server names recorded on one Mac; nothing from Windows yet.** See [findings](findings). Background, open questions, and
+**Status: server names recorded on one Mac and one Windows PC; they differ.**
+See [findings](findings) and the [decision](../../docs/decisions/0004-aoe2-official-servers.md). Background, open questions, and
 rules are in [docs/research/aoe2.md](../../docs/research/aoe2.md).
 
 | Path | Content |

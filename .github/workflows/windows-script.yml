@@ -1,0 +1,37 @@
+name: Windows script
+
+# Not a required check: it depends on external DNS.
+on:
+  push:
+    paths: [scripts/windows/**, .github/workflows/windows-script.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run with a stand-in game process
+        shell: pwsh
+        run: |
+          # A copy of curl under the game's process name holds a connection open.
+          $game = Join-Path $env:RUNNER_TEMP 'AoE2DE_s.exe'
+          Copy-Item "$env:SystemRoot\System32\curl.exe" $game
+          $env:DENK_SECONDS = '24'
+          $env:DENK_OUT = Join-Path $env:RUNNER_TEMP 'denk sonuc.txt'
+          $p = Start-Process $game -PassThru -ArgumentList '-s','--limit-rate','20k','-o','NUL','https://github.com/git-for-windows/git/releases/download/v2.47.0.windows.1/Git-2.47.0-64-bit.exe','-L'
+          [Net.Dns]::GetHostAddresses('api.ageofempires.com') | Out-Null
+          cmd /c scripts\windows\denk-sunucu-kontrol.bat
+          $code = $LASTEXITCODE
+          Stop-Process $p -ErrorAction SilentlyContinue
+          Get-Content $env:DENK_OUT
+          $t = Get-Content -Raw $env:DENK_OUT
+          if ($code -ne 0) { throw "exit code $code" }
+          foreach ($want in 'DNS  api.ageofempires.com', 'GORULDU: evet', 'OYUN \d', 'SURUM AoE2DE_s') {
+            if ($t -notmatch $want) { throw "missing: $want" }
+          }

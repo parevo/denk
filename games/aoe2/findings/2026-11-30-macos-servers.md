@@ -3,7 +3,8 @@
 - **Question:** which online services the macOS build uses (6), and LAN behavior (1)
 - **Date:** 2026-11-30
 - **Build:** Feral 1.3 (493785.110040), Steam build 26272505, arm64 only;
-  macOS 26.6.2 on Apple M1 Pro, Wi-Fi. The in-game version was not recorded.
+  macOS 26.6.2 on Apple M1 Pro, Wi-Fi. Game version 101.103.57257.0, read afterwards
+  from the executable and the local files of the game.
 - **Runs:** one of each recording
 - **Denk commit:** `feat/server-names` branch for server names; `feat/doctor` branch for the UDP recording
 
