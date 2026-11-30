@@ -8,7 +8,8 @@ Contributions to code, tests, research, performance, and documentation are welco
 2. Branch from `main`: `feat/`, `fix/`, `perf/`, `refactor/`, `research/`, `docs/`, or `test/`.
 3. Make one focused change, with tests and documentation.
 4. Commit using [Conventional Commits](https://www.conventionalcommits.org).
-5. Open a pull request. It needs passing CI and an independent review, and is squash-merged.
+5. Open a pull request. It needs passing CI and an independent review, and is
+   squash-merged. [Governance](GOVERNANCE.md) describes the administrator exception.
 
 ## Checks
 
