@@ -4,7 +4,7 @@
 
 **Different Platforms. One Game.**
 
-[![CI](https://github.com/ahmetbilgay/denk/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmetbilgay/denk/actions/workflows/ci.yml)
+[![CI](https://github.com/parevo/denk/actions/workflows/ci.yml/badge.svg)](https://github.com/parevo/denk/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 Denk is an open-source Rust networking interoperability project exploring how
@@ -65,7 +65,7 @@ Requires [rustup](https://rustup.rs). Linux also needs `libpcap-dev`; macOS
 includes libpcap. To build without libpcap, add `--no-default-features`.
 
 ```sh
-git clone https://github.com/ahmetbilgay/denk
+git clone https://github.com/parevo/denk
 cd denk
 cargo build --release
 ```

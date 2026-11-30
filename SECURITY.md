@@ -1,7 +1,7 @@
 # Security
 
 Report vulnerabilities privately through
-[GitHub security advisories](https://github.com/ahmetbilgay/denk/security/advisories/new).
+[GitHub security advisories](https://github.com/parevo/denk/security/advisories/new).
 Never open a public issue, and never attach a real capture: describe it or
 provide a synthetic reproducer. Only the latest `main` is supported before 1.0.
 
