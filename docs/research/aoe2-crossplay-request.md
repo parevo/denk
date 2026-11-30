@@ -1,7 +1,7 @@
 # Crossplay request (draft, not sent)
 
 Post by hand to the Age of Empires forum, or send to Age of Empires Support and
-Feral Interactive Support. Fill in the macOS in-game version first.
+Feral Interactive Support.
 
 ---
 
@@ -17,9 +17,9 @@ To understand the situation I looked, without decrypting traffic or modifying th
 game, at which servers each version contacts (one Mac, one Windows PC, 30 November
 2026):
 
-- macOS (Feral 1.3, Steam build 26272505, in-game version ____):
+- macOS (Feral 1.3, Steam build 26272505, game version 101.103.57257.0):
   arthurlive-release1-api.worldsedgelink.com and PlayFab host 1db738
-- Windows (file version 101.103.57257.0):
+- Windows (same version, 101.103.57257.0):
   pb-live-release6-api.worldsedgelink.com and PlayFab host 5f5b4
 - Both: the same api.ageofempires.com and title.mgt.xboxlive.com hosts
 

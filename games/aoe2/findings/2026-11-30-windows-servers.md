@@ -2,9 +2,8 @@
 
 - **Question:** 6, whether both platforms use the same hosts
 - **Date:** 2026-11-30
-- **Build:** Windows file version 101.103.57257.0. The in-game version of the
-  [macOS build](2026-11-30-macos-servers.md) was not recorded, so whether the two
-  are the same game version is unknown.
+- **Build:** Windows file version 101.103.57257.0. The
+  [macOS build](2026-11-30-macos-servers.md) contains the same version string.
 - **Runs:** one, on one PC, by a consenting participant, on another network
 - **Method:** `scripts/windows/denk-sunucu-kontrol.bat`, five minutes: game-related
   names in the Windows DNS cache, and remote addresses of the game's connections
@@ -35,9 +34,8 @@ Windows. The reason is unknown.
   player identity can be shared between titles of one namespace. [1]
 - Lobbies of one platform are therefore probably not visible on the other.
   Whether lobbies live in PlayFab or in the World's Edge API is unknown.
-- `release1` and `release6` may be deployment or version labels. A difference in
-  game version could explain different World's Edge hosts, and would be a weaker
-  explanation for different PlayFab titles.
+- `release1` and `release6` may be deployment labels. A different game version does
+  not explain the different hosts, since both builds report the same version.
 
 [1]: https://learn.microsoft.com/en-us/xbox/playfab/live-service-management/game-configuration/entities/available-built-in-entity-types
 

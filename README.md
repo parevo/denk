@@ -117,12 +117,12 @@ and timing remain and can still be identifying.
 ## Research
 
 Denk's first target is Age of Empires II: DE. Whether macOS and Windows can play
-together was the question. In one run on each, the two builds used different game
+together was the question. In one run on each, at the same game version, the two builds used different game
 servers and PlayFab titles, so Denk will not build a bridge for the official servers
 ([decision](docs/decisions/0004-aoe2-official-servers.md)).
 [games/aoe2](games/aoe2/README.md) describes how to record scenarios;
 [docs/research/aoe2.md](docs/research/aoe2.md) separates what is reported from
-what is known. **Next milestone:** confirm this with matching game versions, and choose a next target.
+what is known. **Next milestone:** repeat the comparison, and choose a next target.
 
 ## Performance
 

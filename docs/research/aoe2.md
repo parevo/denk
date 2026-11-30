@@ -59,7 +59,7 @@ preferably the publisher's permission, before any work starts.
 | 3 | Are LAN sessions authenticated by a backend? | LAN captures, with and without internet |
 | 4 | Is gameplay traffic encrypted? | Same-platform match capture |
 | 5 | Are the simulations identical? | Needs a joint session; may be untestable |
-| 6 | Do the hosts still differ when both platforms run the same recorded in-game version? | Repeated runs with versions noted |
+| 6 | Are the differing hosts stable across runs, machines, and stores? | Repeated runs with versions noted |
 
 ## Method
 
