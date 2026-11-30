@@ -2,6 +2,7 @@
 //!
 //! Capture only traffic you are authorized to observe.
 
+use std::net::IpAddr;
 use std::time::{Duration, Instant};
 
 use crate::{CaptureError, LinkType, RawPacket};
@@ -15,6 +16,8 @@ pub struct InterfaceInfo {
     pub up: bool,
     /// Whether it is a loopback interface.
     pub loopback: bool,
+    /// Assigned IP addresses.
+    pub addresses: Vec<IpAddr>,
 }
 
 /// Live capture settings.
@@ -59,6 +62,7 @@ pub fn interfaces() -> Result<Vec<InterfaceInfo>, CaptureError> {
         .map(|d| InterfaceInfo {
             up: d.flags.is_up(),
             loopback: d.flags.is_loopback(),
+            addresses: d.addresses.iter().map(|a| a.addr).collect(),
             name: d.name,
         })
         .collect())

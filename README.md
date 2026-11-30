@@ -39,7 +39,8 @@ Phase 1: **Network Inspector**, experimental, version 0.1.0, unreleased.
 | Inspector on Windows | File import only; tested in CI (x86_64) |
 | AoE2:DE macOS ↔ Windows | **Not verified.** See [research notes](docs/research/aoe2.md) |
 
-Known limitations: payloads are not decoded, IP fragments are not reassembled,
+Known limitations: payloads are not decoded beyond TLS SNI and DNS answers, QUIC
+and encrypted DNS names are not read, TLS Encrypted ClientHello hides the real name, IP fragments are not reassembled,
 tunnels are not unwrapped, and TCP retransmissions are counted as payload.
 
 ## Architecture
@@ -97,18 +98,20 @@ UDP flows        1
 
 | Command | Purpose |
 |---|---|
+| `denk doctor` | Check readiness to record: interface, VPN, permission, LAN port |
 | `denk interfaces` | List capture interfaces |
 | `denk capture -i en0 -w new.pcap -f "udp" --duration 60` | Record traffic |
 | `denk summary FILE` | Totals and time range |
 | `denk connections FILE` | Connections and flows |
+| `denk servers FILE` | Contacted servers by name, from clear-text TLS SNI and DNS |
 | `denk packets FILE` | Packet timestamps, sizes, and flags, by connection |
 | `denk timeline FILE --id 0` | One connection, packet by packet |
-| `denk compare A B [--by endpoint] [--json]` | Differences by service |
+| `denk compare A B [--by endpoint\|name] [--json]` | Differences by service |
 | `denk export FILE [--anonymize] [-o OUT]` | JSON for research |
 
 Capture only traffic you are authorized to observe. Live capture usually needs
 `sudo`. Capture files contain payloads and may contain credentials: never share
-them. Anonymized exports contain no addresses or payloads, but ports, sizes,
+them. Anonymized exports contain no addresses, server names, or payloads, but ports, sizes,
 and timing remain and can still be identifying.
 
 ## Research

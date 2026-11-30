@@ -32,7 +32,7 @@ pub struct TcpInfo {
 
 /// Metadata of one TCP or UDP packet.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Decoded {
+pub struct Decoded<'a> {
     /// Transport protocol.
     pub protocol: Protocol,
     /// Sender.
@@ -43,6 +43,8 @@ pub struct Decoded {
     pub payload_len: u32,
     /// TCP fields; `None` for UDP.
     pub tcp: Option<TcpInfo>,
+    /// Captured payload, shorter than `payload_len` if the capture was cut short.
+    pub payload: &'a [u8],
 }
 
 /// Why a packet produced no [`Decoded`] value.
@@ -62,7 +64,7 @@ pub enum SkipReason {
 ///
 /// # Errors
 /// Returns why the packet cannot be attributed to a TCP or UDP connection.
-pub fn decode(packet: &RawPacket<'_>) -> Result<Decoded, SkipReason> {
+pub fn decode<'a>(packet: &RawPacket<'a>) -> Result<Decoded<'a>, SkipReason> {
     let ip = ip_bytes(packet)?;
     let sliced = LaxSlicedPacket::from_ip(ip).map_err(|_| SkipReason::Malformed)?;
     let net = sliced.net.as_ref().ok_or(SkipReason::Malformed)?;
@@ -97,7 +99,7 @@ pub fn decode(packet: &RawPacket<'_>) -> Result<Decoded, SkipReason> {
     } else {
         payload.payload.len()
     };
-    let (protocol, sport, dport, payload_len, tcp) = match &sliced.transport {
+    let (protocol, sport, dport, payload_len, tcp, data) = match &sliced.transport {
         Some(TransportSlice::Tcp(t)) => (
             Protocol::Tcp,
             t.source_port(),
@@ -110,6 +112,7 @@ pub fn decode(packet: &RawPacket<'_>) -> Result<Decoded, SkipReason> {
                 fin: t.fin(),
                 rst: t.rst(),
             }),
+            t.payload(),
         ),
         Some(TransportSlice::Udp(u)) => {
             let len = match usize::from(u.length()) {
@@ -122,6 +125,7 @@ pub fn decode(packet: &RawPacket<'_>) -> Result<Decoded, SkipReason> {
                 u.destination_port(),
                 len.saturating_sub(8),
                 None,
+                u.payload(),
             )
         }
         Some(_) => return Err(SkipReason::NotTcpOrUdp),
@@ -135,6 +139,7 @@ pub fn decode(packet: &RawPacket<'_>) -> Result<Decoded, SkipReason> {
         dst: SocketAddr::new(dst, dport),
         payload_len: payload_len as u32,
         tcp,
+        payload: &data[..data.len().min(payload_len)],
     })
 }
 

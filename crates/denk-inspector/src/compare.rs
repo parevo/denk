@@ -13,6 +13,8 @@ pub enum GroupBy {
     Port,
     /// Protocol, responder address, and responder port.
     Endpoint,
+    /// Protocol, server name, and responder port; the address if unnamed.
+    Name,
 }
 
 /// Aggregate over all connections to one service.
@@ -85,6 +87,10 @@ fn group(analysis: &Analysis, by: GroupBy) -> BTreeMap<String, Vec<&Connection>>
         let name = match by {
             GroupBy::Port => format!("{protocol}/{}", c.responder.port()),
             GroupBy::Endpoint => format!("{protocol}/{}", c.responder),
+            GroupBy::Name => {
+                let (name, _) = crate::servers::name_of(analysis, c);
+                format!("{protocol}/{name}:{}", c.responder.port())
+            }
         };
         groups.entry(name).or_default().push(c);
     }

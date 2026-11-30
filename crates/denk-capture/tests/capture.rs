@@ -16,7 +16,7 @@ fn udp(payload: &[u8]) -> Vec<u8> {
     v
 }
 
-fn dec(link_type: LinkType, data: &[u8]) -> Result<Decoded, SkipReason> {
+fn dec(link_type: LinkType, data: &[u8]) -> Result<Decoded<'_>, SkipReason> {
     decode(&RawPacket {
         timestamp_ns: 0,
         wire_len: data.len() as u32,
@@ -216,7 +216,7 @@ fn decodes_udp_ignoring_ethernet_padding() {
     assert_eq!(d.protocol, Protocol::Udp);
     assert_eq!(d.src.to_string(), "10.0.0.1:40000");
     assert_eq!(d.dst.to_string(), "10.0.0.2:9999");
-    assert_eq!((d.payload_len, d.tcp), (5, None));
+    assert_eq!((d.payload_len, d.tcp, d.payload), (5, None, &b"hello"[..]));
 }
 
 #[test]

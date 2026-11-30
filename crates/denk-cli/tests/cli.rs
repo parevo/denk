@@ -63,6 +63,7 @@ fn reports() {
         s.contains("10.1.2.3:40000") && s.contains("10.1.2.4:9999") && s.contains("168"),
         "{s}"
     );
+    assert!(ok(&["servers", &f]).contains("10.1.2.4"));
     assert_eq!(ok(&["packets", &f]).lines().count(), 4);
     assert_eq!(ok(&["packets", &f, "--max", "1"]).lines().count(), 2);
     let s = ok(&["timeline", &f, "--id", "0"]);
@@ -116,4 +117,17 @@ fn bad_files_fail_and_cut_files_warn() {
     std::fs::write(&f, &bytes[..bytes.len() - 3]).unwrap();
     let o = denk(&["summary", &f]);
     assert!(o.status.success() && String::from_utf8_lossy(&o.stderr).contains("cut off"));
+}
+
+/// The outcome depends on the machine, but every run must report and exit cleanly.
+#[test]
+fn doctor_reports_on_any_machine() {
+    let o = denk(&["doctor"]);
+    let text = String::from_utf8(o.stdout).unwrap();
+    assert!(text.contains("lan-port"), "{text}");
+    assert_eq!(
+        o.status.success(),
+        !text.lines().any(|l| l.starts_with("FAIL")),
+        "{text}"
+    );
 }
