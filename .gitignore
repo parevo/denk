@@ -1,0 +1,11 @@
+target/
+fuzz/corpus/
+fuzz/artifacts/
+fuzz/coverage/
+
+# Captures may contain personal data or credentials. Never commit them.
+*.pcap
+*.pcapng
+*.cap
+
+.DS_Store
