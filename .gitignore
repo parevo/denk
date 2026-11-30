@@ -9,3 +9,6 @@ fuzz/coverage/
 *.cap
 
 .DS_Store
+
+# Local research recordings.
+/captures/
