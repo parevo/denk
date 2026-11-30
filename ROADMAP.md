@@ -3,8 +3,8 @@
 Each phase proceeds only if the previous one justifies it.
 
 - [x] **0 Foundation** — workspace, tests, CI definition, documentation.
-- [ ] **1 Network Inspector** — implemented and passing CI; open until live
-  capture is verified on a physical interface.
+- [ ] **1 Network Inspector** — implemented and passing CI. Live capture
+  is verified on Wi-Fi on macOS; open until it is on Linux hardware.
 - [ ] **2 Protocol intelligence** — DNS and TLS metadata, framing, fixtures.
 - [ ] **3 Compatibility core** — adapters and synthetic protocols.
 - [ ] **4 Gateway** — forwarding, backpressure, measured latency.

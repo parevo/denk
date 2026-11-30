@@ -1,6 +1,6 @@
 # Age of Empires II: DE research
 
-**Status: no game traffic has been captured.** Background, open questions, and
+**Status: server names recorded on one Mac; nothing from Windows yet.** See [findings](findings). Background, open questions, and
 rules are in [docs/research/aoe2.md](../../docs/research/aoe2.md).
 
 | Path | Content |
@@ -36,5 +36,5 @@ Record every scenario three times on each platform, then compare:
 target/release/denk compare captures/aoe2/macos/lan-host-1.pcap windows-lan-host-1.pcapng
 ```
 
-Start with `idle`, `lan-host`, and `lan-browse`: they address the first open
-questions. `idle`, recorded without the game, shows what to disregard.
+Start with `idle` and `lobby-create`: they address the open question of which
+servers each platform uses. `idle`, recorded without the game, shows what to disregard.

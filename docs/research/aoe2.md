@@ -1,6 +1,16 @@
 # Age of Empires II: DE, macOS ↔ Windows
 
-**Conclusion so far: none.** Denk has observed no game traffic. Last reviewed 2026-11-30.
+**Conclusion so far: none.** Last reviewed 2026-11-30.
+
+## Observed by Denk
+
+On one Mac, in one run ([details](../../games/aoe2/findings/2026-11-30-macos-servers.md)):
+
+1. The native build contacts `arthurlive-release1-api.worldsedgelink.com`, as
+   well as Age of Empires, PlayFab (`1db738`), Xbox Live, and Feral hosts.
+2. It listens on UDP port 9999. The operator found no LAN entry when creating a lobby.
+
+This matches the macOS half of reports 3 and 4 below. Windows has not been observed.
 
 ## Reported by others, not verified by Denk
 
@@ -11,7 +21,7 @@
    macOS, and infer that separation happens in the backend. [1]
 4. They report that the Windows LAN host broadcasts 56 bytes to UDP port 9999
    about every 10 seconds, and that the Mac game listens on that port but shows
-   no game. [1]
+   no game, although a packet capture shows the broadcasts arriving at the Mac. [1]
 5. A player relays that Feral said crossplay is possible only among Mac users. [2]
 
 We found no official technical explanation. Claims about simulation or
@@ -24,19 +34,26 @@ floating-point differences are speculation.
 
 Online play may be out of reach: bridging separate authenticated backends would
 need their operators' cooperation, and bypassing authentication is outside
-Denk's boundaries. LAN play is the more promising question, because discovery
-may not depend on a backend. Even then, matching build numbers do not prove
-matching simulations.
+Denk's boundaries. LAN play looked more promising, but the macOS build appears to offer no
+way to host it, and report 4 suggests that it ignores Windows hosts. Even with a
+shared session, matching build numbers do not prove matching simulations.
+
+The next question is whether Windows contacts the same hosts. If it does, the
+restriction is probably a server rule, which only the operators can change. Denk
+does not attempt to circumvent it. Replacing the official servers with private
+ones raises authentication and licensing questions that need legal advice, and
+preferably the publisher's permission, before any work starts.
 
 ## Open questions
 
 | # | Question | Evidence needed |
 |---|---|---|
-| 1 | Does a Mac LAN host broadcast like a Windows one? | Discovery captures of both |
-| 2 | Does the broadcast reach the Mac, or does a firewall or macOS local-network permission stop it? | Capture on the Mac |
+| 1 | Can the Mac build host or join LAN games at all? | Screenshots of both server lists |
+| 2 | Why does the Mac not show a Windows LAN game whose broadcasts reportedly arrive? | Capture of both on one network |
 | 3 | Are LAN sessions authenticated by a backend? | LAN captures, with and without internet |
 | 4 | Is gameplay traffic encrypted? | Same-platform match capture |
 | 5 | Are the simulations identical? | Needs a joint session; may be untestable |
+| 6 | Does Windows contact the same World's Edge and PlayFab hosts? | DNS cache listing on Windows while in a lobby |
 
 ## Method
 

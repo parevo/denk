@@ -27,8 +27,8 @@ Phase 1: **Network Inspector**, experimental, version 0.1.0, unreleased.
 | PCAP and PCAPNG import | Implemented |
 | TCP and UDP connection tracking, timelines | Implemented |
 | Capture comparison, JSON export, anonymization | Implemented |
-| Live capture (macOS, Linux) | Implemented; loopback verified in CI, physical interfaces not yet |
-| AoE2 recording procedure and script | Ready; no game traffic captured yet |
+| Live capture (macOS, Linux) | Implemented; loopback verified in CI, Wi-Fi verified on one Mac |
+| AoE2 recording procedure and script | In use; first macOS recordings made |
 | Payload and protocol decoding | Not started |
 | Compatibility layer, gateway | Not started; depends on research |
 
@@ -117,10 +117,10 @@ and timing remain and can still be identifying.
 ## Research
 
 Denk's first target is Age of Empires II: DE. Whether macOS and Windows can play
-together is an open question, and no game traffic has been captured.
+together is an open question. So far, one Mac has been observed and Windows has not.
 [games/aoe2](games/aoe2/README.md) describes how to record scenarios;
 [docs/research/aoe2.md](docs/research/aoe2.md) separates what is reported from
-what is known. **Next milestone:** record LAN discovery on both platforms.
+what is known. **Next milestone:** compare the servers both platforms contact.
 
 ## Performance
 
